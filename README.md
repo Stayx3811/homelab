@@ -85,6 +85,15 @@ schtasks /Create /TN homelab /SC ONLOGON /TR "\"%CD%\lancer.bat\" --sans-navigat
 
 Le programme lit et n'agit sur rien : aucune route ne permet d'arrêter, de lancer ou de modifier un service. Il ne demande jamais les droits d'administrateur. Le serveur refuse tout nom d'hôte inconnu, ce qui bloque les pages web qui tenteraient de l'interroger depuis votre navigateur.
 
+## Télécharger sans Git
+
+Le `.zip` de la [dernière version](https://github.com/Stayx3811/homelab/releases/latest) contient tout le projet. Il a été analysé par VirusTotal, sans aucune détection : [voir le rapport](https://www.virustotal.com/gui/file/742d677c2051bfaee59eb23fddff8c5bc8a6dfbf7384fa081cf18f74509983ab).
+
+Le système peut quand même demander une confirmation, car les lanceurs ne sont pas signés :
+
+- Windows : « Informations complémentaires », puis « Exécuter quand même »
+- macOS : ouvrir le Terminal dans le dossier et taper `./lancer.sh`
+
 ## Développement
 
 ```sh

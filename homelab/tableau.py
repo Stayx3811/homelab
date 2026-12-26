@@ -93,8 +93,9 @@ class Releveur:
             "ollama": services.ollama(options.get("url", "http://127.0.0.1:11434")) if options.get("actif") else None,
             "releve": time.time(),
         }
-        self.releve = etat
+        # L'historique d'abord : un relevé affiché a toujours son point.
         self._noter(etat["systeme"])
+        self.releve = etat
 
     def _noter(self, s: dict) -> None:
         """Un point d'historique est la moyenne des relevés depuis le précédent."""

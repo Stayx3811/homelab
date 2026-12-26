@@ -1,0 +1,39 @@
+# Copié en config.toml au premier lancement. Modifiez config.toml, pas ce fichier.
+
+titre = "Mon serveur"
+
+# Noms acceptés dans la barre d'adresse, en plus de l'adresse d'écoute.
+# Utile avec Tailscale ou un nom de machine : ["serveur.mon-reseau.ts.net"]
+noms = []
+
+[historique]
+intervalle = 60     # secondes entre deux relevés
+jours = 30          # durée de conservation
+
+[ollama]
+actif = true
+url = "http://127.0.0.1:11434"
+
+# Un bloc par service à surveiller. Seul "nom" est obligatoire.
+#   url        page à interroger (http ou https)
+#   port       à la place de url, pour un service sans page web : "192.0.2.10:22"
+#   processus  mot présent dans la commande du programme, pour sa mémoire et son processeur
+#   conteneur  nom du conteneur Docker, à la place de processus
+#   dossier    dossier dont on veut la taille
+#   role       une phrase d'explication
+[[services]]
+nom = "Open WebUI"
+role = "Discuter avec les modèles depuis un navigateur"
+url = "http://127.0.0.1:3000/"
+processus = "open-webui"
+
+[[services]]
+nom = "Kiwix"
+role = "Wikipédia et documentation hors ligne"
+url = "http://127.0.0.1:8080/"
+processus = "kiwix-serve"
+
+[[services]]
+nom = "SSH"
+role = "Administration à distance"
+port = "127.0.0.1:22"

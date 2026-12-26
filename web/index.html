@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="jeton" content="{{JETON}}">
+<title>Homelab</title>
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header class="barre">
+  <h1><i data-ic="server"></i><span id="titre">Homelab</span></h1>
+  <span id="resume" role="status"></span>
+  <span class="discret" id="releve"></span>
+</header>
+<p class="annonce" id="demo" hidden><i data-ic="flask-conical"></i><span>Démonstration : cette machine est imaginaire. Pour surveiller la vôtre, relancez sans <code>--demo</code>.</span></p>
+
+<dl class="bandeau" id="chiffres"></dl>
+
+<main class="pages">
+  <section aria-labelledby="t-hist">
+    <div class="tete"><h2 id="t-hist">Historique</h2><div class="plages" id="plages" role="group" aria-label="Durée affichée"></div></div>
+    <div class="courbes" id="courbes"></div>
+    <details class="releves"><summary>Voir les valeurs</summary><div class="defile" id="valeurs"></div></details>
+  </section>
+
+  <section aria-labelledby="t-services">
+    <div class="tete"><h2 id="t-services">Services</h2></div>
+    <div class="defile" id="services"></div>
+  </section>
+
+  <div class="duo">
+    <section aria-labelledby="t-modeles" id="bloc-modeles">
+      <div class="tete"><h2 id="t-modeles">Modèles Ollama</h2><span id="etat-ollama"></span></div>
+      <div class="defile" id="modeles"></div>
+    </section>
+    <section aria-labelledby="t-reseau">
+      <div class="tete"><h2 id="t-reseau">Réseau</h2></div>
+      <ul class="lignes" id="reseau"></ul>
+    </section>
+  </div>
+</main>
+</body>
+</html>

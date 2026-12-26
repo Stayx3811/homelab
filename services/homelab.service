@@ -1,0 +1,18 @@
+# Démarrage automatique sous Linux, sans droits d'administrateur.
+# Adaptez WorkingDirectory si le dossier n'est pas ~/homelab, puis :
+#   mkdir -p ~/.config/systemd/user
+#   cp services/homelab.service ~/.config/systemd/user/
+#   systemctl --user enable --now homelab
+#   loginctl enable-linger "$USER"     # continue après la déconnexion
+[Unit]
+Description=Tableau de bord du serveur
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/homelab
+ExecStart=/usr/bin/env sh ./lancer.sh --sans-navigateur
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target
